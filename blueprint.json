@@ -1,0 +1,3454 @@
+{
+  "metadata": {
+    "id": "4c18fd2f-ae24-4742-aa49-62bd1c4f4427",
+    "name": "onl",
+    "appType": "learning-management",
+    "platform": "mobile",
+    "generatedAt": "2025-11-18T11:36:54.995Z"
+  },
+  "sections": [
+    {
+      "id": "frontend",
+      "name": "Course Catalog",
+      "icon": "book",
+      "order": 1,
+      "pages": [
+        {
+          "id": "courses-list",
+          "name": "Courses",
+          "route": "/courses",
+          "authRequired": false,
+          "layout": "default",
+          "components": [
+            {
+              "id": "courses-grid",
+              "type": "product-grid",
+              "title": "All Courses",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 9
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "label": "ID",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "label": "Title",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "label": "Description",
+                    "required": false
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "label": "Price",
+                    "required": true
+                  },
+                  {
+                    "name": "thumbnail_url",
+                    "type": "text",
+                    "label": "Thumbnail",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "text",
+                    "label": "Level",
+                    "required": true
+                  },
+                  {
+                    "name": "rating",
+                    "type": "number",
+                    "label": "Rating",
+                    "required": false
+                  },
+                  {
+                    "name": "instructor_id",
+                    "type": "text",
+                    "label": "Instructor",
+                    "required": true
+                  },
+                  {
+                    "name": "category_id",
+                    "type": "text",
+                    "label": "Category",
+                    "required": false
+                  }
+                ],
+                "relations": [
+                  {
+                    "entity": "instructor",
+                    "type": "one-to-many",
+                    "foreignKey": "instructor_id",
+                    "displayField": "name"
+                  },
+                  {
+                    "entity": "category",
+                    "type": "one-to-many",
+                    "foreignKey": "category_id",
+                    "displayField": "name"
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "courses",
+                  "where": {
+                    "is_published": true
+                  },
+                  "orderBy": {
+                    "field": "created_at",
+                    "direction": "desc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-all-courses",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-all-courses",
+                    "name": "Get All Courses",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/courses",
+                    "params": {
+                      "request": [],
+                      "jwt": [],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-all",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "columns": 3,
+                "showFilter": true,
+                "showSearch": true,
+                "showCategoryFilter": true,
+                "showLevelFilter": true
+              }
+            },
+            {
+              "id": "course-filters",
+              "type": "product-filter-sidebar",
+              "title": "Filters",
+              "position": {
+                "row": 0,
+                "col": 9,
+                "span": 3
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "category_id",
+                    "type": "select",
+                    "label": "Category",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "select",
+                    "label": "Level",
+                    "required": false
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "label": "Price",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-filter-options"
+                }
+              },
+              "actions": [],
+              "props": {
+                "filters": [
+                  {
+                    "name": "category",
+                    "type": "checkbox",
+                    "label": "Category"
+                  },
+                  {
+                    "name": "level",
+                    "type": "radio",
+                    "label": "Level",
+                    "options": [
+                      "beginner",
+                      "intermediate",
+                      "advanced"
+                    ]
+                  },
+                  {
+                    "name": "price",
+                    "type": "range",
+                    "label": "Price Range"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "name": "Home",
+          "route": "/",
+          "authRequired": false,
+          "layout": "default",
+          "components": [
+            {
+              "id": "hero-section",
+              "type": "hero-section",
+              "title": "Welcome to Learning Platform",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "static-hero"
+                }
+              },
+              "actions": [],
+              "props": {
+                "title": "Transform Your Skills",
+                "subtitle": "Learn from expert instructors with our comprehensive online courses",
+                "ctaText": "Browse Courses",
+                "ctaLink": "/courses"
+              }
+            },
+            {
+              "id": "featured-courses",
+              "type": "product-grid-three-column",
+              "title": "Featured Courses",
+              "position": {
+                "row": 1,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "thumbnail_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "rating",
+                    "type": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "enrollment_count",
+                    "type": "number",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "courses",
+                  "where": {
+                    "is_published": true
+                  },
+                  "limit": 6,
+                  "orderBy": {
+                    "field": "enrollment_count",
+                    "direction": "desc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-featured-courses",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-featured-courses",
+                    "name": "Get Featured Courses",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/courses/featured",
+                    "params": {
+                      "request": [],
+                      "jwt": [],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-courses",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "showPrice": true,
+                "showRating": true,
+                "showEnrollmentCount": true
+              }
+            },
+            {
+              "id": "stats-section",
+              "type": "statistics-numbers-section",
+              "title": "Our Impact",
+              "position": {
+                "row": 2,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "platform-stats"
+                }
+              },
+              "actions": [],
+              "props": {
+                "stats": [
+                  {
+                    "label": "Active Students",
+                    "value": "10,000+"
+                  },
+                  {
+                    "label": "Expert Instructors",
+                    "value": "500+"
+                  },
+                  {
+                    "label": "Online Courses",
+                    "value": "1,200+"
+                  },
+                  {
+                    "label": "Completion Rate",
+                    "value": "95%"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "course-detail",
+          "name": "Course Detail",
+          "route": "/courses/:id",
+          "authRequired": false,
+          "layout": "default",
+          "components": [
+            {
+              "id": "course-details",
+              "type": "product-detail-page",
+              "title": "Course Overview",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 8
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "thumbnail_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "preview_video_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "duration_minutes",
+                    "type": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "language",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "rating",
+                    "type": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "enrollment_count",
+                    "type": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "instructor_id",
+                    "type": "text",
+                    "required": true
+                  }
+                ],
+                "relations": [
+                  {
+                    "entity": "instructor",
+                    "type": "one-to-many",
+                    "foreignKey": "instructor_id",
+                    "displayField": "name"
+                  },
+                  {
+                    "entity": "modules",
+                    "type": "one-to-many",
+                    "foreignKey": "course_id",
+                    "displayField": "title"
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findOne",
+                  "entity": "courses"
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-course-detail",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-course-by-id",
+                    "name": "Get Course By ID",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/courses/:id",
+                    "params": {
+                      "request": [],
+                      "jwt": [],
+                      "route": [
+                        {
+                          "name": "id",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-one",
+                          "action": "query",
+                          "config": {
+                            "method": "findOne",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "showEnrollButton": true,
+                "showPreviewVideo": true,
+                "showCurriculum": true,
+                "showInstructorBio": true
+              }
+            },
+            {
+              "id": "course-sidebar",
+              "type": "cart-summary-sidebar",
+              "title": "Course Info",
+              "position": {
+                "row": 0,
+                "col": 8,
+                "span": 4
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "duration_minutes",
+                    "type": "number",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "text",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "course-info"
+                }
+              },
+              "actions": [],
+              "props": {
+                "showEnrollButton": true,
+                "enrollButtonText": "Enroll Now",
+                "enrollButtonLink": "/checkout"
+              }
+            },
+            {
+              "id": "course-reviews",
+              "type": "product-reviews-list",
+              "title": "Student Reviews",
+              "position": {
+                "row": 1,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "reviews",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "rating",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "comment",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "student_id",
+                    "type": "text",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-course-reviews"
+                }
+              },
+              "actions": [],
+              "props": {
+                "showRating": true,
+                "showDate": true,
+                "allowReply": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "categories",
+          "name": "Categories",
+          "route": "/categories",
+          "authRequired": false,
+          "layout": "default",
+          "components": [
+            {
+              "id": "categories-grid",
+              "type": "product-grid",
+              "title": "Course Categories",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "categories",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "icon",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "slug",
+                    "type": "text",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "categories",
+                  "orderBy": {
+                    "field": "display_order",
+                    "direction": "asc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-categories",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-categories",
+                    "name": "Get Categories",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/categories",
+                    "params": {
+                      "request": [],
+                      "jwt": [],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "categories"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-all",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "categories"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "columns": 4,
+                "showIcon": true,
+                "showCourseCount": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "instructors",
+          "name": "Instructors",
+          "route": "/instructors",
+          "authRequired": false,
+          "layout": "default",
+          "components": [
+            {
+              "id": "instructors-grid",
+              "type": "team-members-grid",
+              "title": "Our Instructors",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "auth.users",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "email",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "avatar",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "bio",
+                    "type": "textarea",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "auth.users",
+                  "where": {
+                    "role": "instructor"
+                  },
+                  "orderBy": {
+                    "field": "name",
+                    "direction": "asc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-instructors",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-instructors",
+                    "name": "Get Instructors",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/instructors",
+                    "params": {
+                      "request": [],
+                      "jwt": [],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "auth.users"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-all",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "auth.users"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "columns": 3,
+                "showBio": true,
+                "showCourseCount": true,
+                "showRating": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "name": "Student Area",
+      "icon": "user",
+      "order": 2,
+      "pages": [
+        {
+          "id": "my-courses",
+          "name": "My Courses",
+          "route": "/student/courses",
+          "authRequired": true,
+          "layout": "default",
+          "components": [
+            {
+              "id": "my-courses-grid",
+              "type": "product-grid",
+              "title": "My Enrolled Courses",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "course_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "progress_percentage",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "status",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "enrolled_at",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "relations": [
+                  {
+                    "entity": "course",
+                    "type": "one-to-many",
+                    "foreignKey": "course_id",
+                    "displayField": "title"
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "enrollments",
+                  "where": {
+                    "student_id": "currentUserId"
+                  },
+                  "orderBy": {
+                    "field": "enrolled_at",
+                    "direction": "desc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-my-courses",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-my-courses",
+                    "name": "Get My Courses",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/student/courses",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "enrollments"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-enrollments",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "enrollments"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "columns": 3,
+                "showProgress": true,
+                "showContinueButton": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "course-player",
+          "name": "Course Player",
+          "route": "/student/courses/:courseId/learn",
+          "authRequired": true,
+          "layout": "default",
+          "components": [
+            {
+              "id": "course-curriculum",
+              "type": "sidebar-navigation",
+              "title": "Course Content",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 3
+              },
+              "data": {
+                "entity": "course_modules",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "label": "ID",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "label": "Title",
+                    "required": true
+                  },
+                  {
+                    "name": "display_order",
+                    "type": "number",
+                    "label": "Order",
+                    "required": true
+                  }
+                ],
+                "relations": [
+                  {
+                    "entity": "lessons",
+                    "type": "one-to-many",
+                    "foreignKey": "module_id",
+                    "displayField": "title"
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-course-curriculum"
+                }
+              },
+              "actions": [],
+              "props": {
+                "showProgress": true,
+                "expandable": true
+              }
+            },
+            {
+              "id": "lesson-player",
+              "type": "video-player-custom",
+              "title": "Lesson Content",
+              "position": {
+                "row": 0,
+                "col": 3,
+                "span": 9
+              },
+              "data": {
+                "entity": "lessons",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "content",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "video_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-current-lesson"
+                }
+              },
+              "actions": [],
+              "props": {
+                "autoPlay": false,
+                "showControls": true,
+                "trackProgress": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "lesson-view",
+          "name": "Lesson",
+          "route": "/student/courses/:courseId/lessons/:lessonId",
+          "authRequired": true,
+          "layout": "default",
+          "components": [
+            {
+              "id": "lesson-content",
+              "type": "video-player-custom",
+              "title": "Lesson",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "lessons",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "content",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "video_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "attachments",
+                    "type": "text",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findOne",
+                  "entity": "lessons"
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-lesson",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-lesson-by-id",
+                    "name": "Get Lesson By ID",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/lessons/:lessonId",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "lessonId",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "lessons"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-one",
+                          "action": "query",
+                          "config": {
+                            "method": "findOne",
+                            "entity": "lessons"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "mark-complete",
+                  "type": "update",
+                  "trigger": "onClick",
+                  "serverFunction": {
+                    "id": "mark-lesson-complete",
+                    "name": "Mark Lesson Complete",
+                    "httpMethod": "POST",
+                    "route": "/api/v1/lessons/:lessonId/complete",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "lessonId",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "lesson_progress"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "update-progress",
+                          "action": "mutate",
+                          "config": {
+                            "operation": "update",
+                            "entity": "lesson_progress"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "onSuccess": {
+                    "message": "Lesson marked as complete",
+                    "redirect": "/student/courses/:courseId/learn"
+                  }
+                }
+              ],
+              "props": {
+                "autoPlay": false,
+                "showControls": true,
+                "showCompleteButton": true,
+                "showAttachments": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "quiz-view",
+          "name": "Quiz",
+          "route": "/student/courses/:courseId/quizzes/:quizId",
+          "authRequired": true,
+          "layout": "centered",
+          "components": [
+            {
+              "id": "quiz-form",
+              "type": "form",
+              "title": "Quiz",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "quizzes",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "questions",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "passing_score",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "time_limit_minutes",
+                    "type": "number",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findOne",
+                  "entity": "quizzes"
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-quiz",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-quiz-by-id",
+                    "name": "Get Quiz By ID",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/quizzes/:quizId",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "quizId",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "quizzes"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-one",
+                          "action": "query",
+                          "config": {
+                            "method": "findOne",
+                            "entity": "quizzes"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "submit-quiz",
+                  "type": "create",
+                  "trigger": "onSubmit",
+                  "serverFunction": {
+                    "id": "submit-quiz-attempt",
+                    "name": "Submit Quiz Attempt",
+                    "httpMethod": "POST",
+                    "route": "/api/v1/quizzes/:quizId/submit",
+                    "params": {
+                      "request": [
+                        {
+                          "name": "answers",
+                          "type": "object",
+                          "required": true
+                        }
+                      ],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "quizId",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "quiz_attempts"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "create-attempt",
+                          "action": "mutate",
+                          "config": {
+                            "operation": "create",
+                            "entity": "quiz_attempts"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "onSuccess": {
+                    "message": "Quiz submitted successfully",
+                    "redirect": "/student/courses/:courseId/learn"
+                  }
+                }
+              ],
+              "props": {
+                "showTimer": true,
+                "showProgress": true,
+                "submitButtonText": "Submit Quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "my-certificates",
+          "name": "My Certificates",
+          "route": "/student/certificates",
+          "authRequired": true,
+          "layout": "default",
+          "components": [
+            {
+              "id": "certificates-grid",
+              "type": "product-grid",
+              "title": "My Certificates",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "certificates",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "course_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "student_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "issued_at",
+                    "type": "date",
+                    "required": true
+                  },
+                  {
+                    "name": "certificate_url",
+                    "type": "text",
+                    "required": false
+                  }
+                ],
+                "relations": [
+                  {
+                    "entity": "course",
+                    "type": "one-to-many",
+                    "foreignKey": "course_id",
+                    "displayField": "title"
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-my-certificates"
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-certificates",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-my-certificates",
+                    "name": "Get My Certificates",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/student/certificates",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "certificates"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-all",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "certificates"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "columns": 3,
+                "showDownloadButton": true,
+                "showShareButton": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "student-profile",
+          "name": "My Profile",
+          "route": "/student/profile",
+          "authRequired": true,
+          "layout": "default",
+          "components": [
+            {
+              "id": "profile-info",
+              "type": "user-profile-view",
+              "title": "My Profile",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 4
+              },
+              "data": {
+                "entity": "auth.users",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "email",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "avatar",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "bio",
+                    "type": "textarea",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-current-user"
+                }
+              },
+              "actions": [],
+              "props": {
+                "showAvatar": true,
+                "showEditButton": true
+              }
+            },
+            {
+              "id": "learning-stats",
+              "type": "statistics-cards",
+              "title": "Learning Statistics",
+              "position": {
+                "row": 0,
+                "col": 4,
+                "span": 8
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-learning-stats"
+                }
+              },
+              "actions": [],
+              "props": {
+                "stats": [
+                  {
+                    "label": "Courses Enrolled",
+                    "value": "0",
+                    "icon": "book"
+                  },
+                  {
+                    "label": "Courses Completed",
+                    "value": "0",
+                    "icon": "check"
+                  },
+                  {
+                    "label": "Certificates Earned",
+                    "value": "0",
+                    "icon": "award"
+                  },
+                  {
+                    "label": "Learning Hours",
+                    "value": "0",
+                    "icon": "clock"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "recent-activity",
+              "type": "activity-feed",
+              "title": "Recent Activity",
+              "position": {
+                "row": 1,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "lesson_progress",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "lesson_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "completed_at",
+                    "type": "date",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-recent-activity"
+                }
+              },
+              "actions": [],
+              "props": {
+                "limit": 10,
+                "showDate": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Admin Panel",
+      "icon": "shield",
+      "order": 3,
+      "pages": [
+        {
+          "id": "admin-dashboard",
+          "name": "Dashboard",
+          "route": "/admin/dashboard",
+          "authRequired": true,
+          "layout": "dashboard",
+          "components": [
+            {
+              "id": "admin-stats",
+              "type": "analytics-overview-cards",
+              "title": "Platform Overview",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-platform-stats"
+                }
+              },
+              "actions": [],
+              "props": {
+                "cards": [
+                  {
+                    "label": "Total Courses",
+                    "value": "0",
+                    "icon": "book",
+                    "trend": "+12%"
+                  },
+                  {
+                    "label": "Active Students",
+                    "value": "0",
+                    "icon": "users",
+                    "trend": "+8%"
+                  },
+                  {
+                    "label": "Total Revenue",
+                    "value": "$0",
+                    "icon": "dollar",
+                    "trend": "+15%"
+                  },
+                  {
+                    "label": "Completion Rate",
+                    "value": "0%",
+                    "icon": "chart",
+                    "trend": "+3%"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "enrollment-chart",
+              "type": "data-viz-line-chart",
+              "title": "Enrollment Trends",
+              "position": {
+                "row": 1,
+                "col": 0,
+                "span": 8
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [
+                  {
+                    "name": "enrolled_at",
+                    "type": "date",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "type": "number",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-enrollment-trends"
+                }
+              },
+              "actions": [],
+              "props": {
+                "xAxis": "enrolled_at",
+                "yAxis": "count",
+                "showLegend": true
+              }
+            },
+            {
+              "id": "top-courses",
+              "type": "data-table",
+              "title": "Top Performing Courses",
+              "position": {
+                "row": 1,
+                "col": 8,
+                "span": 4
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "enrollment_count",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "rating",
+                    "type": "number",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-top-courses"
+                }
+              },
+              "actions": [],
+              "props": {
+                "limit": 5,
+                "showPagination": false
+              }
+            },
+            {
+              "id": "recent-enrollments",
+              "type": "activity-feed",
+              "title": "Recent Enrollments",
+              "position": {
+                "row": 2,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "student_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "course_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "enrolled_at",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-recent-enrollments"
+                }
+              },
+              "actions": [],
+              "props": {
+                "limit": 10,
+                "showDate": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "manage-courses",
+          "name": "Manage Courses",
+          "route": "/admin/courses",
+          "authRequired": true,
+          "layout": "dashboard",
+          "components": [
+            {
+              "id": "courses-table",
+              "type": "data-table",
+              "title": "All Courses",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "instructor_id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "level",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "enrollment_count",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "is_published",
+                    "type": "boolean",
+                    "required": true
+                  },
+                  {
+                    "name": "created_at",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "relations": [
+                  {
+                    "entity": "instructor",
+                    "type": "one-to-many",
+                    "foreignKey": "instructor_id",
+                    "displayField": "name"
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "courses",
+                  "orderBy": {
+                    "field": "created_at",
+                    "direction": "desc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-courses",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-all-courses-admin",
+                    "name": "Get All Courses Admin",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/admin/courses",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-all",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "delete-course",
+                  "type": "delete",
+                  "trigger": "onClick",
+                  "serverFunction": {
+                    "id": "delete-course",
+                    "name": "Delete Course",
+                    "httpMethod": "DELETE",
+                    "route": "/api/v1/admin/courses/:id",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "id",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "delete-record",
+                          "action": "mutate",
+                          "config": {
+                            "operation": "delete",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "onSuccess": {
+                    "message": "Course deleted successfully"
+                  }
+                }
+              ],
+              "props": {
+                "showPagination": true,
+                "showSearch": true,
+                "showFilter": true,
+                "rowActions": [
+                  "edit",
+                  "delete"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "create-course",
+          "name": "Create Course",
+          "route": "/admin/courses/create",
+          "authRequired": true,
+          "layout": "dashboard",
+          "components": [
+            {
+              "id": "course-form",
+              "type": "form",
+              "title": "Create New Course",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "slug",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "category_id",
+                    "type": "select",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "select",
+                    "required": true
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "language",
+                    "type": "select",
+                    "required": true
+                  },
+                  {
+                    "name": "thumbnail_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "preview_video_url",
+                    "type": "text",
+                    "required": false
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "course-form-data"
+                }
+              },
+              "actions": [
+                {
+                  "id": "create-course",
+                  "type": "create",
+                  "trigger": "onSubmit",
+                  "serverFunction": {
+                    "id": "create-course",
+                    "name": "Create Course",
+                    "httpMethod": "POST",
+                    "route": "/api/v1/admin/courses",
+                    "params": {
+                      "request": [
+                        {
+                          "name": "title",
+                          "type": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "slug",
+                          "type": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "description",
+                          "type": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "category_id",
+                          "type": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "level",
+                          "type": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "price",
+                          "type": "number",
+                          "required": true
+                        },
+                        {
+                          "name": "language",
+                          "type": "string",
+                          "required": true
+                        }
+                      ],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "create-record",
+                          "action": "mutate",
+                          "config": {
+                            "operation": "create",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "onSuccess": {
+                    "message": "Course created successfully",
+                    "redirect": "/admin/courses/:id/edit"
+                  }
+                }
+              ],
+              "props": {
+                "submitButtonText": "Create Course",
+                "showCancelButton": true,
+                "cancelButtonLink": "/admin/courses"
+              }
+            }
+          ]
+        },
+        {
+          "id": "edit-course",
+          "name": "Edit Course",
+          "route": "/admin/courses/:id/edit",
+          "authRequired": true,
+          "layout": "dashboard",
+          "components": [
+            {
+              "id": "course-edit-form",
+              "type": "form",
+              "title": "Edit Course",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 8
+              },
+              "data": {
+                "entity": "courses",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "slug",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "description",
+                    "type": "textarea",
+                    "required": false
+                  },
+                  {
+                    "name": "category_id",
+                    "type": "select",
+                    "required": false
+                  },
+                  {
+                    "name": "level",
+                    "type": "select",
+                    "required": true
+                  },
+                  {
+                    "name": "price",
+                    "type": "number",
+                    "required": true
+                  },
+                  {
+                    "name": "language",
+                    "type": "select",
+                    "required": true
+                  },
+                  {
+                    "name": "thumbnail_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "preview_video_url",
+                    "type": "text",
+                    "required": false
+                  },
+                  {
+                    "name": "is_published",
+                    "type": "boolean",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findOne",
+                  "entity": "courses"
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-course",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-course-for-edit",
+                    "name": "Get Course For Edit",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/admin/courses/:id",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "id",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-one",
+                          "action": "query",
+                          "config": {
+                            "method": "findOne",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "update-course",
+                  "type": "update",
+                  "trigger": "onSubmit",
+                  "serverFunction": {
+                    "id": "update-course",
+                    "name": "Update Course",
+                    "httpMethod": "PUT",
+                    "route": "/api/v1/admin/courses/:id",
+                    "params": {
+                      "request": [
+                        {
+                          "name": "title",
+                          "type": "string",
+                          "required": true
+                        },
+                        {
+                          "name": "description",
+                          "type": "string",
+                          "required": false
+                        },
+                        {
+                          "name": "price",
+                          "type": "number",
+                          "required": true
+                        },
+                        {
+                          "name": "is_published",
+                          "type": "boolean",
+                          "required": true
+                        }
+                      ],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": [
+                        {
+                          "name": "id",
+                          "type": "string",
+                          "required": true
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "single",
+                      "entity": "courses"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "update-record",
+                          "action": "mutate",
+                          "config": {
+                            "operation": "update",
+                            "entity": "courses"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "onSuccess": {
+                    "message": "Course updated successfully"
+                  }
+                }
+              ],
+              "props": {
+                "submitButtonText": "Update Course",
+                "showCancelButton": true,
+                "cancelButtonLink": "/admin/courses"
+              }
+            },
+            {
+              "id": "course-modules",
+              "type": "data-table",
+              "title": "Course Modules",
+              "position": {
+                "row": 0,
+                "col": 8,
+                "span": 4
+              },
+              "data": {
+                "entity": "course_modules",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "label": "ID",
+                    "required": true
+                  },
+                  {
+                    "name": "title",
+                    "type": "text",
+                    "label": "Title",
+                    "required": true
+                  },
+                  {
+                    "name": "display_order",
+                    "type": "number",
+                    "label": "Order",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-course-modules"
+                }
+              },
+              "actions": [],
+              "props": {
+                "showAddButton": true,
+                "showEditButton": true,
+                "showDeleteButton": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "manage-students",
+          "name": "Students",
+          "route": "/admin/students",
+          "authRequired": true,
+          "layout": "dashboard",
+          "components": [
+            {
+              "id": "students-table",
+              "type": "user-management-table",
+              "title": "All Students",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "auth.users",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "email",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "created_at",
+                    "type": "date",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "dynamic",
+                  "method": "findMany",
+                  "entity": "auth.users",
+                  "where": {
+                    "role": "student"
+                  },
+                  "orderBy": {
+                    "field": "created_at",
+                    "direction": "desc"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "id": "fetch-students",
+                  "type": "fetch",
+                  "trigger": "onLoad",
+                  "serverFunction": {
+                    "id": "get-all-students",
+                    "name": "Get All Students",
+                    "httpMethod": "GET",
+                    "route": "/api/v1/admin/students",
+                    "params": {
+                      "request": [],
+                      "jwt": [
+                        {
+                          "name": "userId",
+                          "jwtField": "userId",
+                          "required": true
+                        }
+                      ],
+                      "route": []
+                    },
+                    "response": {
+                      "type": "list",
+                      "entity": "auth.users"
+                    },
+                    "operation": {
+                      "type": "dynamic",
+                      "steps": [
+                        {
+                          "id": "fetch-all",
+                          "action": "query",
+                          "config": {
+                            "method": "findMany",
+                            "entity": "auth.users"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "props": {
+                "showPagination": true,
+                "showSearch": true,
+                "showFilter": true,
+                "rowActions": [
+                  "view",
+                  "edit"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "analytics",
+          "name": "Analytics",
+          "route": "/admin/analytics",
+          "authRequired": true,
+          "layout": "dashboard",
+          "components": [
+            {
+              "id": "analytics-overview",
+              "type": "analytics-overview-cards",
+              "title": "Key Metrics",
+              "position": {
+                "row": 0,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-analytics-overview"
+                }
+              },
+              "actions": [],
+              "props": {
+                "cards": [
+                  {
+                    "label": "Total Revenue",
+                    "value": "$0",
+                    "icon": "dollar",
+                    "trend": "+15%"
+                  },
+                  {
+                    "label": "Active Students",
+                    "value": "0",
+                    "icon": "users",
+                    "trend": "+8%"
+                  },
+                  {
+                    "label": "Course Completions",
+                    "value": "0",
+                    "icon": "check",
+                    "trend": "+12%"
+                  },
+                  {
+                    "label": "Avg. Course Rating",
+                    "value": "0",
+                    "icon": "star",
+                    "trend": "+5%"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "revenue-chart",
+              "type": "data-viz-bar-chart",
+              "title": "Revenue by Month",
+              "position": {
+                "row": 1,
+                "col": 0,
+                "span": 6
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [
+                  {
+                    "name": "month",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "revenue",
+                    "type": "number",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-revenue-by-month"
+                }
+              },
+              "actions": [],
+              "props": {
+                "xAxis": "month",
+                "yAxis": "revenue",
+                "showLegend": true
+              }
+            },
+            {
+              "id": "category-distribution",
+              "type": "data-viz-pie-chart",
+              "title": "Enrollments by Category",
+              "position": {
+                "row": 1,
+                "col": 6,
+                "span": 6
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [
+                  {
+                    "name": "category",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "count",
+                    "type": "number",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-category-distribution"
+                }
+              },
+              "actions": [],
+              "props": {
+                "showLegend": true,
+                "showPercentages": true
+              }
+            },
+            {
+              "id": "completion-rate-chart",
+              "type": "data-viz-line-chart",
+              "title": "Course Completion Rate",
+              "position": {
+                "row": 2,
+                "col": 0,
+                "span": 12
+              },
+              "data": {
+                "entity": "enrollments",
+                "fields": [
+                  {
+                    "name": "month",
+                    "type": "text",
+                    "required": true
+                  },
+                  {
+                    "name": "completion_rate",
+                    "type": "number",
+                    "required": true
+                  }
+                ],
+                "fetchOperation": {
+                  "type": "predefined",
+                  "operationId": "get-completion-rate"
+                }
+              },
+              "actions": [],
+              "props": {
+                "xAxis": "month",
+                "yAxis": "completion_rate",
+                "showLegend": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "name": "courses",
+      "tableName": "courses",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "instructor_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "category_id",
+          "type": "uuid",
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "string",
+          "required": true,
+          "default": "beginner"
+        },
+        {
+          "name": "price",
+          "type": "decimal",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "preview_video_url",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "duration_minutes",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": true,
+          "default": "en"
+        },
+        {
+          "name": "is_published",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        },
+        {
+          "name": "enrollment_count",
+          "type": "integer",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "rating",
+          "type": "decimal",
+          "required": false
+        },
+        {
+          "name": "published_at",
+          "type": "timestamp",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "instructor",
+          "type": "belongsTo",
+          "targetEntity": "auth.users",
+          "foreignKey": "instructor_id"
+        },
+        {
+          "name": "category",
+          "type": "belongsTo",
+          "targetEntity": "categories",
+          "foreignKey": "category_id"
+        },
+        {
+          "name": "modules",
+          "type": "hasMany",
+          "targetEntity": "course_modules",
+          "foreignKey": "course_id"
+        },
+        {
+          "name": "enrollments",
+          "type": "hasMany",
+          "targetEntity": "enrollments",
+          "foreignKey": "course_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "slug"
+          ],
+          "unique": true
+        },
+        {
+          "fields": [
+            "instructor_id"
+          ]
+        },
+        {
+          "fields": [
+            "category_id"
+          ]
+        },
+        {
+          "fields": [
+            "is_published"
+          ]
+        },
+        {
+          "fields": [
+            "level"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "tableName": "categories",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "parent_id",
+          "type": "uuid",
+          "required": false
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "parent",
+          "type": "belongsTo",
+          "targetEntity": "categories",
+          "foreignKey": "parent_id"
+        },
+        {
+          "name": "courses",
+          "type": "hasMany",
+          "targetEntity": "courses",
+          "foreignKey": "category_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "slug"
+          ],
+          "unique": true
+        },
+        {
+          "fields": [
+            "parent_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "course_modules",
+      "tableName": "course_modules",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "course",
+          "type": "belongsTo",
+          "targetEntity": "courses",
+          "foreignKey": "course_id"
+        },
+        {
+          "name": "lessons",
+          "type": "hasMany",
+          "targetEntity": "lessons",
+          "foreignKey": "module_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "course_id"
+          ]
+        },
+        {
+          "fields": [
+            "course_id",
+            "display_order"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lessons",
+      "tableName": "lessons",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "module_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "default": "video"
+        },
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "duration_minutes",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "attachments",
+          "type": "json",
+          "required": false
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "is_preview",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "module",
+          "type": "belongsTo",
+          "targetEntity": "course_modules",
+          "foreignKey": "module_id"
+        },
+        {
+          "name": "progress",
+          "type": "hasMany",
+          "targetEntity": "lesson_progress",
+          "foreignKey": "lesson_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "module_id"
+          ]
+        },
+        {
+          "fields": [
+            "module_id",
+            "display_order"
+          ]
+        },
+        {
+          "fields": [
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "enrollments",
+      "tableName": "enrollments",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "default": "active"
+        },
+        {
+          "name": "progress_percentage",
+          "type": "integer",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "enrolled_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp",
+          "required": false
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "course",
+          "type": "belongsTo",
+          "targetEntity": "courses",
+          "foreignKey": "course_id"
+        },
+        {
+          "name": "student",
+          "type": "belongsTo",
+          "targetEntity": "auth.users",
+          "foreignKey": "student_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "course_id"
+          ]
+        },
+        {
+          "fields": [
+            "student_id"
+          ]
+        },
+        {
+          "fields": [
+            "course_id",
+            "student_id"
+          ],
+          "unique": true
+        },
+        {
+          "fields": [
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lesson_progress",
+      "tableName": "lesson_progress",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "is_completed",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        },
+        {
+          "name": "watch_time_seconds",
+          "type": "integer",
+          "required": true,
+          "default": 0
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "lesson",
+          "type": "belongsTo",
+          "targetEntity": "lessons",
+          "foreignKey": "lesson_id"
+        },
+        {
+          "name": "student",
+          "type": "belongsTo",
+          "targetEntity": "auth.users",
+          "foreignKey": "student_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "lesson_id"
+          ]
+        },
+        {
+          "fields": [
+            "student_id"
+          ]
+        },
+        {
+          "fields": [
+            "lesson_id",
+            "student_id"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "quizzes",
+      "tableName": "quizzes",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "module_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "passing_score",
+          "type": "integer",
+          "required": true,
+          "default": 70
+        },
+        {
+          "name": "time_limit_minutes",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "questions",
+          "type": "json",
+          "required": true
+        },
+        {
+          "name": "display_order",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "module",
+          "type": "belongsTo",
+          "targetEntity": "course_modules",
+          "foreignKey": "module_id"
+        },
+        {
+          "name": "attempts",
+          "type": "hasMany",
+          "targetEntity": "quiz_attempts",
+          "foreignKey": "quiz_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "module_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quiz_attempts",
+      "tableName": "quiz_attempts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "required": true,
+          "primaryKey": true
+        },
+        {
+          "name": "quiz_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "score",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "answers",
+          "type": "json",
+          "required": true
+        },
+        {
+          "name": "is_passed",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp",
+          "required": true
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp",
+          "required": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "required": true
+        }
+      ],
+      "relations": [
+        {
+          "name": "quiz",
+          "type": "belongsTo",
+          "targetEntity": "quizzes",
+          "foreignKey": "quiz_id"
+        },
+        {
+          "name": "student",
+          "type": "belongsTo",
+          "targetEntity": "auth.users",
+          "foreignKey": "student_id"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "quiz_id"
+          ]
+        },
+        {
+          "fields": [
+            "student_id"
+          ]
+        },
+        {
+          "fields": [
+            "quiz_id",
+            "student_id"
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "auth": {
+      "required": true,
+      "provider": "fluxez"
+    },
+    "database": {
+      "type": "postgres"
+    },
+    "features": [
+      "authentication",
+      "payments",
+      "video-streaming",
+      "file-upload",
+      "search",
+      "notifications",
+      "certificates"
+    ]
+  }
+}

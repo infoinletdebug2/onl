@@ -1,0 +1,60 @@
+# Cloudflare Workers configuration
+# https://developers.cloudflare.com/workers/configuration/
+
+name = "4c18fd2f-ae24-4742-aa49-62bd1c4f4427-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Environment variables (secrets should be set via wrangler secret put)
+[vars]
+FLUXEZ_API_KEY = "service_8593b15afb84ce1ab81e8186d070bfa92d17ecd9613e85780b0d6416059c9261"
+FLUXEZ_ANON_KEY = "anon_c9c9c29a884b9cc518ba4ee34a3dd0469c9143c15397e55f2d01c94a587c2c85"
+JWT_SECRET = "your-secret-key-change-in-production-njsvcxh3wbp"
+
+# Observability
+[observability]
+enabled = true
+
+# Triggers - routes this worker will respond to
+# Uncomment and modify as needed:
+# [[routes]]
+# pattern = "api.4c18fd2f-ae24-4742-aa49-62bd1c4f4427.fluxez.app/*"
+# zone_name = "fluxez.app"
+
+# Build configuration
+# Note: Wrangler has built-in esbuild that handles TypeScript directly
+# The "npm run build" command is for manual builds only (not needed for dev mode)
+# [build]
+# command = "npm run build"
+
+# Development settings
+[dev]
+port = 4000
+ip = "0.0.0.0"
+
+# Limits
+# [limits]
+# cpu_ms = 50
+
+# KV Namespaces (optional - uncomment if using KV storage)
+# [[kv_namespaces]]
+# binding = "MY_KV"
+# id = "your-kv-namespace-id"
+
+# D1 Databases - Local SQLite for authentication and app data
+[[d1_databases]]
+binding = "DB"
+database_name = "4c18fd2f-ae24-4742-aa49-62bd1c4f4427-db"
+database_id = "local-dev-db"
+
+# R2 Buckets (optional - uncomment if using R2 storage)
+# [[r2_buckets]]
+# binding = "MY_BUCKET"
+# bucket_name = "4c18fd2f-ae24-4742-aa49-62bd1c4f4427-bucket"
+
+# Durable Objects (optional - uncomment if using Durable Objects)
+# [[durable_objects.bindings]]
+# name = "MY_DURABLE_OBJECT"
+# class_name = "MyDurableObject"
+# script_name = "4c18fd2f-ae24-4742-aa49-62bd1c4f4427-api"
